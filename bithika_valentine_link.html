@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bithika 💕</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    margin-top: 5vh;
+    padding: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+#couple {
+    width: 80%;
+    max-width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+}
+
+h1 {
+    color: #c00040;
+    font-size: clamp(22px, 4vw, 36px);
+}
+
+button {
+    font-size: clamp(16px, 3vw, 20px);
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #2ecc71;
+    color: white;
+}
+
+#no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+#message {
+    margin-top: 20px;
+    color: #800000;
+    font-size: clamp(18px, 3vw, 22px);
+}
+
+#meme {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #600000;
+    font-weight: bold;
+    display: none;
+}
+
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="confetti"></div>
+
+<div class="container">
+
+<img id="couple" src="valentine_heart.jpg">
+
+<h1>Will you be my Valentine, Bithika? 💖</h1>
+
+<button id="yes" onclick="sayYes()">Yes 💕</button>
+<button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">No 😢</button>
+
+<h2 id="message"></h2>
+<div id="meme">😏 Knew you’d say yes, Bithika 💗</div>
+
+</div>
+
+<script>
+document.body.addEventListener("click", function(){
+   document.getElementById("bgMusic").play();
+},{once:true});
+
+function moveNo() {
+    let btn = document.getElementById("no");
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*4 + 4) + "s";
+    document.body.appendChild(heart);
+}
+
+function sayYes() {
+    document.getElementById("message").innerHTML =
+    "Yay! Bithika said YES! 💞💞💞 Happy Valentine’s Day!";
+
+    document.getElementById("meme").style.display = "block";
+
+    let confetti = document.getElementById("confetti");
+    confetti.style.display = "block";
+
+    for (let i = 0; i < 60; i++) {
+        let piece = document.createElement("div");
+        piece.innerHTML = "🎉";
+        piece.style.position = "absolute";
+        piece.style.left = Math.random()*100 + "vw";
+        piece.style.top = Math.random()*100 + "vh";
+        piece.style.fontSize = "25px";
+        confetti.appendChild(piece);
+    }
+
+    setTimeout(()=>{ confetti.innerHTML=""; confetti.style.display="none"; },3000);
+}
+</script>
+
+</body>
+</html>
